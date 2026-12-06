@@ -581,3 +581,142 @@ html,body{background:var(--bg);color:var(--text)}
 .site-footer .brand{color:#285d9d}
 .nav-menu a:hover,.contact-details a:hover{color:#3569ad}
 @media(max-width:760px){.project-list{grid-template-columns:1fr}.project-card,.project-card:hover{padding:20px}.project-main h3{font-size:20px}.project-main p{font-size:11px}.skill-pills{flex-direction:column;align-items:stretch}.skill-pills span{display:block;width:100%}}
+
+
+/* =========================================================
+   FIX PATCH — portrait, typography and consistent projects
+   ========================================================= */
+
+/* Keep the existing Manrope family, but improve readability. */
+body {
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+}
+.hero-description { font-size: 15px; line-height: 1.85; }
+.about-lead p { font-size: 14px; line-height: 1.9; }
+.about-lead .large-copy { font-size: 20px; }
+.heading-note, .track-description, .contact-copy {
+  font-size: 14px;
+  line-height: 1.85;
+}
+.fact-card b { font-size: 14px; }
+.fact-card p { font-size: 12px; line-height: 1.65; }
+.track-card h3 { font-size: 34px; font-weight: 800; }
+.project-main h3 {
+  color: #ffffff !important;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.project-main p { font-size: 13px; line-height: 1.8; }
+
+/* Small mono labels were too tiny; keep the style but make them legible. */
+.eyebrow, .section-index, .hero-kicker, .scroll-cue,
+.photo-topline, .photo-caption, .track-label, .skill-group small,
+.project-meta, .timeline-item small, .contact-details small,
+.site-footer small {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .10em;
+}
+.strip-inner { font-size: 11px; font-weight: 600; }
+.hero-links { font-size: 11px; }
+.skill-pills span, .project-tags span { font-size: 10px; font-weight: 600; }
+
+/* Portrait: fill the existing frame, prevent broken/odd image sizing. */
+.photo-frame {
+  overflow: hidden;
+  background: #ffffff;
+}
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 145px 145px 12px 12px;
+}
+
+/* All four project cards share one stable dark style in every state. */
+.project-list {
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.project-card,
+.project-card.project-featured {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 42px;
+  gap: 14px;
+  align-items: start;
+  padding: 24px;
+  margin: 0;
+  background: #202a38;
+  border: 1px solid #34445a;
+  border-radius: 13px;
+  box-shadow: 0 9px 24px rgba(19, 34, 54, .12);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.project-card:hover,
+.project-card:focus-within,
+.project-card:active,
+.project-card.project-featured:hover {
+  padding: 24px;
+  background: #202a38;
+  border-color: #5d86b5;
+  transform: translateY(-3px);
+  box-shadow: 0 13px 28px rgba(19, 34, 54, .18);
+}
+.project-number { color: #91b9e5; font-size: 11px; }
+.project-meta { color: #a9bfd8; }
+.project-main h3 { color: #ffffff !important; }
+.project-main p { color: #d0d9e5; }
+.project-tags span {
+  background: #2b394b;
+  border: 1px solid #465a73;
+  color: #e3ebf5;
+}
+.project-link {
+  color: #b8d7f5;
+  border-color: #7799bd;
+}
+.project-link:hover,
+.project-link:focus {
+  background: #477fb8;
+  color: #ffffff;
+}
+
+/* Mobile: one card per row, with the same dark colors and no state flicker. */
+@media (max-width: 767px) {
+  .hero-description { font-size: 13px; }
+  .about-lead p { font-size: 12px; }
+  .about-lead .large-copy { font-size: 17px; }
+  .heading-note, .track-description, .contact-copy { font-size: 12px; }
+  .section-index, .skill-group small, .project-meta,
+  .timeline-item small, .contact-details small { font-size: 9px; }
+  .strip-inner { font-size: 9px; }
+  .skill-pills span, .project-tags span { font-size: 9px; }
+  .photo-frame { width: min(290px, 78%); }
+  .photo-frame img { height: 335px; }
+  .project-list { grid-template-columns: 1fr; gap: 13px; }
+  .project-card,
+  .project-card.project-featured,
+  .project-card:hover,
+  .project-card:focus-within,
+  .project-card:active,
+  .project-card.project-featured:hover {
+    grid-template-columns: 28px minmax(0, 1fr) 34px;
+    gap: 10px;
+    padding: 19px 15px;
+    margin: 0;
+    background: #202a38;
+    border: 1px solid #34445a;
+    border-radius: 12px;
+    transform: none;
+  }
+  .project-main h3 { color: #ffffff !important; font-size: 21px; }
+  .project-main p { color: #d0d9e5; font-size: 11px; }
+  .project-link { width: 32px; height: 32px; }
+}
