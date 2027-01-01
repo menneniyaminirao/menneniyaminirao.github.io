@@ -10,7 +10,7 @@ if (menuButton && navMenu) {
     menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 
-  // Close the mobile menu after choosing a section
+  // Close the mobile menu after selecting a section
   navMenu.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", function () {
       navMenu.classList.remove("open");
@@ -21,7 +21,7 @@ if (menuButton && navMenu) {
 
 // Reveal sections gently as they enter the screen
 const revealItems = document.querySelectorAll(
-  ".section-heading, .about-lead, .about-facts, .track-card, .project-card, .timeline-item, .learning-panel, .experience-card"
+  ".section-heading, .about-lead, .about-facts, .track-card, .project-card, .timeline-item, .learning-panel"
 );
 
 if ("IntersectionObserver" in window) {
@@ -38,14 +38,15 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.12 }
+    {
+      threshold: 0.12
+    }
   );
 
   revealItems.forEach(function (item) {
     revealObserver.observe(item);
   });
 } else {
-  // Fallback for browsers without IntersectionObserver
   revealItems.forEach(function (item) {
     item.classList.add("visible");
   });
