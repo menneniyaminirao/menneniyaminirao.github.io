@@ -687,97 +687,48 @@ button {
   gap: 14px;
   align-items: start;
   padding: 25px;
-  background: #ffffff;
-  border: 1px solid var(--border);
+  background: #203B5A;
+  color: #ffffff;
+  border: 1px solid #203B5A;
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(35, 55, 80, 0.035);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.3s ease;
 }
 
 .project-card:hover {
-  border-color: #8eafd0;
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(35, 55, 80, 0.09);
+  background: #3B72A8;
+  border-color: #3B72A8;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(35, 55, 80, 0.18);
 }
 
-.project-number {
-  color: var(--blue);
-  font: 11px var(--mono);
-  padding-top: 4px;
-}
-
-.project-main {
-  min-width: 0;
-}
-
+.project-number,
 .project-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  color: #54769d;
-  font-size: 9px;
-  font-weight: 500;
+  color: #d4e5f5;
 }
 
 .project-main h3 {
-  color: #253143;
-  font-size: 21px;
-  font-weight: 800;
-  line-height: 1.35;
-  letter-spacing: -0.035em;
-  margin: 14px 0;
-  overflow-wrap: anywhere;
-}
-
-.project-main p {
-  color: #657286;
-  font-size: 12px;
-  line-height: 1.9;
-  margin-bottom: 17px;
-  overflow-wrap: anywhere;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.project-tags span {
-  font-size: 9px;
-  padding: 6px 8px;
-}
-
-.project-link {
-  display: grid;
-  place-items: center;
-  width: 35px;
-  height: 35px;
-  border: 1px solid #b7c9dc;
-  border-radius: 50%;
-  color: var(--blue);
-  font-size: 17px;
-  transition: 0.2s ease;
-}
-
-.project-link:hover {
-  background: var(--blue);
-  border-color: var(--blue);
   color: #ffffff;
 }
 
-.center-link {
-  text-align: center;
-  margin-top: 38px;
-  color: var(--blue);
-  font-size: 12px;
-  font-weight: 800;
+.project-main p {
+  color: #e1e8f0;
 }
 
-.center-link a:hover {
-  color: var(--blue-dark);
+.project-tags span {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }
 
+.project-link {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.project-link:hover {
+  background: #ffffff;
+  color: #3B72A8;
+}
 /* JOURNEY */
 
 .journey-grid {
